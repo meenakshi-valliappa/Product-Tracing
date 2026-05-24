@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrowLoop — Product Story</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --warm-0: #FDFBF8;
+    --warm-1: #F5F0E8;
+    --warm-2: #E8DED0;
+    --taupe: #A08060;
+    --taupe-dark: #7A5E42;
+    --sage: #6B8F71;
+    --sage-light: #C8DCC9;
+    --sage-dark: #3D5C42;
+    --stone: #8C7B6A;
+    --ink: #2A2018;
+    --ink-muted: #6B5D4F;
+    --cream-card: #FFFDF9;
+    --verified: #4A8C55;
+    --warn: #C4762A;
+    --r1: #D4A96A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-1);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: var(--ink);
+    color: var(--warm-1);
+    padding: 0 2rem;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .topbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .topbar-logo svg { width: 28px; height: 28px; }
+  .topbar-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--warm-2);
+    letter-spacing: 0.04em;
+  }
+  .verify-badge {
+    background: var(--sage);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .verify-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #A8E6B0;
+    display: block;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ── HERO ── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 88vh;
+    max-height: 700px;
+  }
+  .hero-left {
+    background: var(--ink);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 3rem;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 40%, rgba(107, 143, 113, 0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .product-img-wrap {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product-img-bg {
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107,143,113,0.18) 0%, transparent 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  /* Baby onesie SVG illustration */
+  .onesie-wrap {
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+    animation: floatUp 4s ease-in-out infinite;
+  }
+  .onesie-img {
+    width: 280px;
+    height: 280px;
+    object-fit: contain;
+    filter: drop-shadow(0 24px 48px rgba(0,0,0,0.55));
+    animation: floatUp 4s ease-in-out infinite;
+  }
+  @keyframes floatUp {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-meta {
+    position: relative;
+    z-index: 2;
+  }
+  .product-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--sage-light);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    backdrop-filter: blur(4px);
+  }
+  .product-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.6rem;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+  .product-sub {
+    color: var(--warm-2);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+  }
+  .product-ids {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .pid-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+  }
+  .pid-label {
+    color: rgba(255,255,255,0.3);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    min-width: 80px;
+  }
+
+  /* ── RIGHT HERO ── */
+  .hero-right {
+    background: var(--warm-0);
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    border-left: 1px solid var(--warm-2);
+  }
+
+  .lifecycle-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+  }
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+
+  /* ── LIFECYCLE STAGE ── */
+  .lifecycle-track {
+    display: flex;
+    gap: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--warm-2);
+  }
+  .lc-stage {
+    flex: 1;
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--stone);
+    background: var(--warm-1);
+    border-right: 1px solid var(--warm-2);
+    cursor: default;
+    transition: all 0.2s;
+    position: relative;
+  }
+  .lc-stage:last-child { border-right: none; }
+  .lc-stage.active {
+    background: var(--sage-dark);
+    color: white;
+  }
+  .lc-stage.done {
+    background: var(--sage-light);
+    color: var(--sage-dark);
+  }
+  .lc-stage .lc-icon {
+    font-size: 1rem;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  /* ── STATS GRID ── */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--warm-2);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--warm-2);
+  }
+  .stat-cell {
+    background: var(--cream-card);
+    padding: 1rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .stat-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stone);
+  }
+  .stat-value {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .stat-unit {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+  }
+  .stat-value.green { color: var(--sage-dark); }
+  .stat-value.amber { color: var(--warn); }
+
+  /* ── INFO CARDS ROW ── */
+  .info-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .info-card {
+    background: var(--cream-card);
+    border: 1px solid var(--warm-2);
+    border-radius: 10px;
+    padding: 1rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .info-card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+  }
+  .ic-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .ic-icon.sage { background: var(--sage-light); }
+  .ic-icon.taupe { background: #EDD9C0; }
+  .ic-icon.ink { background: #E0D8CF; }
+  .ic-body { flex: 1; min-width: 0; }
+  .ic-title { font-size: 0.78rem; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+  .ic-value { font-size: 0.72rem; color: var(--ink-muted); line-height: 1.4; }
+  .ic-value strong { color: var(--ink); font-weight: 600; }
+  .ic-badge {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+  .ic-badge.green { background: #DCF0DE; color: #2D6B34; }
+  .ic-badge.amber { background: #FBE8CE; color: #7A4A10; }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 2rem;
+  }
+
+  /* ── SUPPLY CHAIN TIMELINE ── */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.75rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+  .section-desc {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+    margin-bottom: 2rem;
+  }
+
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 28px;
+    top: 28px;
+    bottom: 28px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--sage-dark), var(--sage-light), var(--warm-2));
+  }
+
+  .tl-item {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0;
+    margin-bottom: 0;
+    position: relative;
+    opacity: 0;
+    transform: translateX(-15px);
+    animation: slideIn 0.5s ease forwards;
+  }
+  .tl-item:nth-child(1) { animation-delay: 0.1s; }
+  .tl-item:nth-child(2) { animation-delay: 0.2s; }
+  .tl-item:nth-child(3) { animation-delay: 0.3s; }
+  .tl-item:nth-child(4) { animation-delay: 0.4s; }
+  .tl-item:nth-child(5) { animation-delay: 0.5s; }
+  @keyframes slideIn {
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .tl-dot-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 1.75rem;
+    padding-bottom: 0;
+  }
+  .tl-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--sage-dark);
+    border: 3px solid var(--warm-1);
+    box-shadow: 0 0 0 2px var(--sage-dark);
+    z-index: 1;
+    flex-shrink: 0;
+  }
+  .tl-dot.taupe-dot {
+    background: var(--taupe);
+    box-shadow: 0 0 0 2px var(--taupe);
+  }
+  .tl-dot.ink-dot {
+    background: var(--ink);
+    box-shadow: 0 0 0 2px var(--ink);
+  }
+
+  .tl-card {
+    background: var(--cream-card);
+    border: 1px solid var(--warm-2);
+    border-radius: 14px;
+    padding: 1.4rem 1.5rem;
+    margin: 0.75rem 0 0.75rem 0;
+    position: relative;
+    transition: box-shadow 0.25s;
+  }
+  .tl-card:hover {
+    box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+  }
+  .tl-card::before {
+    content: '';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px; height: 8px;
+    background: var(--warm-2);
+    clip-path: polygon(100% 50%, 0 0, 0 100%);
+  }
+
+  .tl-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .tl-card-left { flex: 1; }
+  .tl-step-num {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 2px;
+  }
+  .tl-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.15rem;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .tl-card-partner {
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+  .tl-card-partner span {
+    color: var(--taupe-dark);
+    font-weight: 700;
+  }
+
+  .tl-card-right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .tl-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--stone);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .tl-loc {
+    font-size: 0.7rem;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    justify-content: flex-end;
+  }
+
+  .tl-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 8px;
+    margin-bottom: 0.75rem;
+  }
+  .tl-detail {
+    background: var(--warm-1);
+    border-radius: 7px;
+    padding: 8px 10px;
+  }
+  .td-label {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--stone);
+    margin-bottom: 2px;
+  }
+  .td-value {
+    font-size: 0.78rem;
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .tl-certs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 0.5rem;
+  }
+  .cert-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+  .cert-badge.green { background: #E8F5EA; color: #2A6B32; border-color: #B6DABC; }
+  .cert-badge.blue { background: #E5EFF8; color: #1E4D7A; border-color: #B0CCE6; }
+  .cert-badge.amber { background: #FDF1E0; color: #7A4A10; border-color: #E8C990; }
+  .cert-badge::before { content: '✓'; font-size: 0.6rem; }
+
+  .tl-divider {
+    height: 1px;
+    background: var(--warm-2);
+    margin: 0.75rem 0;
+  }
+  .tl-desc {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    line-height: 1.6;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+  .sidebar-card {
+    background: var(--cream-card);
+    border: 1px solid var(--warm-2);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+  .sc-header {
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--warm-1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sc-icon {
+    width: 30px; height: 30px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+  }
+  .sc-icon.sage { background: var(--sage-light); }
+  .sc-icon.taupe { background: #EDD9C0; }
+  .sc-icon.ink { background: #E0D8CF; }
+  .sc-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+  }
+  .sc-body { padding: 1rem 1.25rem; }
+
+  /* Rental history */
+  .rental-log {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .rental-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--warm-1);
+    border-radius: 7px;
+    font-size: 0.75rem;
+  }
+  .rental-row.active-row {
+    background: #EEFBEE;
+    border: 1px solid #B6DABC;
+  }
+  .rr-left { display: flex; flex-direction: column; gap: 1px; }
+  .rr-name { font-weight: 600; color: var(--ink); }
+  .rr-dates { color: var(--stone); font-size: 0.68rem; font-family: 'Space Mono', monospace; }
+  .rr-right { text-align: right; }
+  .rr-days { font-weight: 700; color: var(--ink); font-size: 0.8rem; }
+  .rr-status {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .rr-status.active { background: #DCF0DE; color: #2D6B34; }
+  .rr-status.returned { background: #E0D8CF; color: var(--stone); }
+
+  .wash-log {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .wash-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    background: var(--warm-1);
+    border-radius: 7px;
+    font-size: 0.75rem;
+  }
+  .we-left { color: var(--ink-muted); font-family: 'Space Mono', monospace; font-size: 0.68rem; }
+  .we-right { display: flex; align-items: center; gap: 6px; }
+  .we-method { font-size: 0.7rem; font-weight: 600; color: var(--ink); }
+  .we-check { color: var(--sage-dark); font-size: 0.85rem; }
+
+  /* Resale value meter */
+  .resale-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .resale-orig {
+    font-size: 0.78rem;
+    color: var(--stone);
+    margin-bottom: 1rem;
+    text-decoration: line-through;
+  }
+  .resale-bar-wrap {
+    margin-bottom: 0.5rem;
+  }
+  .resale-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.68rem;
+    color: var(--stone);
+    margin-bottom: 5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .resale-bar {
+    height: 8px;
+    background: var(--warm-2);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .resale-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--sage-dark), var(--sage));
+    animation: fillBar 1.2s ease 0.5s both;
+  }
+  @keyframes fillBar {
+    from { width: 0 !important; }
+  }
+  .resale-note { font-size: 0.73rem; color: var(--ink-muted); line-height: 1.5; }
+
+  /* Impact */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .impact-cell {
+    background: var(--warm-1);
+    border-radius: 9px;
+    padding: 12px;
+    text-align: center;
+  }
+  .impact-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--sage-dark);
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+  .impact-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--stone);
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .impact-vs {
+    font-size: 0.6rem;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+
+  /* QR */
+  .qr-section {
+    background: var(--ink);
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .qr-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem;
+    color: white;
+    margin-bottom: 6px;
+  }
+  .qr-sub {
+    font-size: 0.73rem;
+    color: var(--warm-2);
+    margin-bottom: 1rem;
+  }
+  .qr-box {
+    background: white;
+    border-radius: 8px;
+    padding: 12px;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+  .qr-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .qr-btn {
+    padding: 8px 16px;
+    border-radius: 7px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .qr-btn.primary {
+    background: var(--sage);
+    color: white;
+  }
+  .qr-btn.secondary {
+    background: rgba(255,255,255,0.1);
+    color: var(--warm-2);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .qr-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+
+  /* footer */
+  .footer {
+    background: var(--ink);
+    color: var(--warm-2);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.78rem;
+  }
+  .footer span { color: var(--sage-light); font-weight: 600; }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; max-height: none; }
+    .hero-left { min-height: 400px; }
+    .main { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <a class="topbar-logo" href="#">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="20" cy="20" r="18" stroke="#6B8F71" stroke-width="2"/>
+      <path d="M20 8 C14 8 10 12 10 17 C10 22 14 26 20 26 C26 26 30 22 30 17 C30 12 26 8 20 8Z" fill="none" stroke="#A08060" stroke-width="1.5"/>
+      <path d="M16 18 L18 20 L24 14" stroke="#6B8F71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 26 Q20 34 32 26" stroke="#A08060" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M32 26 L30 23 M32 26 L29 27" stroke="#A08060" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <span class="topbar-brand">GrowLoop</span>
+  </a>
+  <div class="topbar-right">
+    <span>Product Trace</span>
+    <div class="verify-badge">✓ Blockchain Verified</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- LEFT: PRODUCT -->
+  <div class="hero-left">
+    <div class="product-img-wrap">
+      <div class="product-img-bg">
+        <!-- Baby Onesie SVG (sage green, styled after the uploaded image) -->
+        <img src="data:image/png;base64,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" alt="Sage Mist Onesie" class="onesie-img"/>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <div class="product-tag">
+        <span>🌱</span> Organic Cotton · Sage Mist Onesie
+      </div>
+      <h1 class="product-name">Sage Mist<br>Onesie</h1>
+      <p class="product-sub">Short-Sleeve Onesie · Size 6–9M · GOTS Certified</p>
+      <div class="product-ids">
+        <div class="pid-row">
+          <span class="pid-label">Product ID</span>
+          <span>GL-ONS-2024-SM-69M</span>
+        </div>
+        <div class="pid-row">
+          <span class="pid-label">Batch</span>
+          <span>BNG-JAN-2024-047</span>
+        </div>
+        <div class="pid-row">
+          <span class="pid-label">Blockchain</span>
+          <span>0x3a7f...c912e</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: KEY DATA -->
+  <div class="hero-right">
+    <div>
+      <div class="lifecycle-header">
+        <span class="section-label">Lifecycle Stage</span>
+        <span style="font-size:0.72rem;color:var(--sage-dark);font-weight:600;">Currently: Active Rental</span>
+      </div>
+      <div class="lifecycle-track">
+        <div class="lc-stage done"><span class="lc-icon">🌱</span>Sourced</div>
+        <div class="lc-stage done"><span class="lc-icon">🎨</span>Dyed</div>
+        <div class="lc-stage done"><span class="lc-icon">🏭</span>Made</div>
+        <div class="lc-stage done"><span class="lc-icon">📦</span>Packed</div>
+        <div class="lc-stage done"><span class="lc-icon">🛒</span>Sold</div>
+        <div class="lc-stage active"><span class="lc-icon">🔄</span>Rental</div>
+        <div class="lc-stage"><span class="lc-icon">♻️</span>Return</div>
+        <div class="lc-stage"><span class="lc-icon">🌿</span>Compost</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <span class="stat-label">Wear Count</span>
+        <span class="stat-value">3</span>
+        <span class="stat-unit">families so far</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">Active Days</span>
+        <span class="stat-value green">214</span>
+        <span class="stat-unit">in use</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-label">Washes Done</span>
+        <span class="stat-value">18</span>
+        <span class="stat-unit">verified</span>
+      </div>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="ic-icon sage">🌿</div>
+        <div class="ic-body">
+          <div class="ic-title">Fiber Origin</div>
+          <div class="ic-value"><strong>Chetna Organic</strong><br>Maharashtra, India<br>Regenerative cluster farming</div>
+          <div class="ic-badge green">GOTS Certified</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon taupe">🧪</div>
+        <div class="ic-body">
+          <div class="ic-title">Dye Certification</div>
+          <div class="ic-value"><strong>Jai Textile, Erode</strong><br>Azo-free · ZLD System<br>OEKO-TEX Standard 100</div>
+          <div class="ic-badge green">Reach Compliant</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon ink">🏷️</div>
+        <div class="ic-body">
+          <div class="ic-title">Resale Value</div>
+          <div class="ic-value">Current est. <strong>₹480</strong><br>Original MRP: ₹890<br>54% retained value</div>
+          <div class="ic-badge amber">3 rentals done</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="ic-icon sage">🛡️</div>
+        <div class="ic-body">
+          <div class="ic-title">Sanitization Log</div>
+          <div class="ic-value">Last cleaned <strong>12 Apr 2025</strong><br>Medical-grade steam wash<br>18 verified cycles</div>
+          <div class="ic-badge green">All Clear</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- LEFT: SUPPLY CHAIN TIMELINE -->
+  <div>
+    <h2 class="section-title">Full Supply Chain Story</h2>
+    <p class="section-desc">Every step verified and recorded. From seed to your baby, with nothing hidden.</p>
+
+    <div class="timeline">
+
+      <!-- STEP 1: FIBER -->
+      <div class="tl-item">
+        <div class="tl-dot-col">
+          <div class="tl-dot"></div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-card-top">
+            <div class="tl-card-left">
+              <div class="tl-step-num">Step 01 — Fiber Sourcing</div>
+              <div class="tl-card-title">Organic Cotton Harvest</div>
+              <div class="tl-card-partner">Partner: <span>Chetna Organic Farmers Association</span></div>
+            </div>
+            <div class="tl-card-right">
+              <span class="tl-date">Sep 14, 2023</span>
+              <div class="tl-loc">📍 Yavatmal, Maharashtra</div>
+            </div>
+          </div>
+          <div class="tl-details">
+            <div class="tl-detail"><div class="td-label">Cotton Variety</div><div class="td-value">Desi HDPD (Short-staple)</div></div>
+            <div class="tl-detail"><div class="td-label">Farm Area</div><div class="td-value">0.4 acres (this batch)</div></div>
+            <div class="tl-detail"><div class="td-label">Water Used</div><div class="td-value">100% rainwater harvest</div></div>
+            <div class="tl-detail"><div class="td-label">Farmer</div><div class="td-value">Ramkrishna Jadhav, Reg. #CRF-4821</div></div>
+            <div class="tl-detail"><div class="td-label">Pesticides</div><div class="td-value">Zero synthetic inputs</div></div>
+            <div class="tl-detail"><div class="td-label">Ginning</div><div class="td-value">Wardha Ginning Cooperative</div></div>
+          </div>
+          <div class="tl-certs">
+            <div class="cert-badge green">GOTS Organic</div>
+            <div class="cert-badge green">Fairtrade</div>
+            <div class="cert-badge blue">Regenerative Farming</div>
+          </div>
+          <div class="tl-divider"></div>
+          <div class="tl-desc">Cotton sourced from GOTS-certified clusters in Vidarbha, Maharashtra. Chetna Organic supports 40,000+ farmers practicing regenerative agriculture with zero synthetic pesticide use and 100% water recycling at processing. This batch's lint-to-fibre yield: 36.2%.</div>
+        </div>
+      </div>
+
+      <!-- STEP 2: DYEING -->
+      <div class="tl-item">
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--r1);box-shadow:0 0 0 2px var(--r1)"></div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-card-top">
+            <div class="tl-card-left">
+              <div class="tl-step-num">Step 02 — Low-Impact Dyeing</div>
+              <div class="tl-card-title">Sage Mist Colour Application</div>
+              <div class="tl-card-partner">Partner: <span>Jai Textile · Sri Suryodhayaa Processing Pvt. Ltd.</span></div>
+            </div>
+            <div class="tl-card-right">
+              <span class="tl-date">Oct 22, 2023</span>
+              <div class="tl-loc">📍 Erode, Tamil Nadu</div>
+            </div>
+          </div>
+          <div class="tl-details">
+            <div class="tl-detail"><div class="td-label">Dye Type</div><div class="td-value">Natural mineral blend (Azo-free)</div></div>
+            <div class="tl-detail"><div class="td-label">Color Ref</div><div class="td-value">GL-SAGE-#7BAAA0</div></div>
+            <div class="tl-detail"><div class="td-label">Water System</div><div class="td-value">Zero Liquid Discharge (ZLD)</div></div>
+            <div class="tl-detail"><div class="td-label">Process Temp</div><div class="td-value">60°C reactive dyeing</div></div>
+            <div class="tl-detail"><div class="td-label">Effluent</div><div class="td-value">Treated on-site, zero river discharge</div></div>
+            <div class="tl-detail"><div class="td-label">Energy</div><div class="td-value">Solar-assisted boilers (72%)</div></div>
+          </div>
+          <div class="tl-certs">
+            <div class="cert-badge green">OEKO-TEX 100</div>
+            <div class="cert-badge blue">REACH Compliant</div>
+            <div class="cert-badge amber">ZLD Certified</div>
+            <div class="cert-badge blue">Bluesign</div>
+          </div>
+          <div class="tl-divider"></div>
+          <div class="tl-desc">Sri Suryodhayaa's ZLD system ensures zero liquid discharge — all dyeing effluent is treated and recycled within the facility, protecting the Noyyal river basin downstream of Erode. Colour fastness tested to Grade 4/5 across wash, rub, and light exposure.</div>
+        </div>
+      </div>
+
+      <!-- STEP 3: MANUFACTURING -->
+      <div class="tl-item">
+        <div class="tl-dot-col">
+          <div class="tl-dot taupe-dot"></div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-card-top">
+            <div class="tl-card-left">
+              <div class="tl-step-num">Step 03 — Manufacturing</div>
+              <div class="tl-card-title">Cut, Sew & Finish</div>
+              <div class="tl-card-partner">Partner: <span>Indus Intex Manufacturing, Bengaluru</span></div>
+            </div>
+            <div class="tl-card-right">
+              <span class="tl-date">Nov 08, 2023</span>
+              <div class="tl-loc">📍 Peenya Industrial, Bengaluru</div>
+            </div>
+          </div>
+          <div class="tl-details">
+            <div class="tl-detail"><div class="td-label">Unit</div><div class="td-value">Indus Intex Unit-3, Floor B</div></div>
+            <div class="tl-detail"><div class="td-label">Operator ID</div><div class="td-value">OPR-IIT-2941</div></div>
+            <div class="tl-detail"><div class="td-label">Fabric Used</div><div class="td-value">148 GSM, 100% org. cotton</div></div>
+            <div class="tl-detail"><div class="td-label">Stitch Type</div><div class="td-value">Flatlock + Coverstitch finish</div></div>
+            <div class="tl-detail"><div class="td-label">Power Source</div><div class="td-value">100% Renewable (Solar PPA)</div></div>
+            <div class="tl-detail"><div class="td-label">QC Pass</div><div class="td-value">3-stage AQL Level II</div></div>
+          </div>
+          <div class="tl-certs">
+            <div class="cert-badge green">GOTS Processing</div>
+            <div class="cert-badge blue">BSCI Audited</div>
+            <div class="cert-badge blue">WRAP Certified</div>
+            <div class="cert-badge green">Fair Trade</div>
+            <div class="cert-badge amber">GRS</div>
+          </div>
+          <div class="tl-divider"></div>
+          <div class="tl-desc">Production at BSCI & WRAP-certified Indus Intex facility in Peenya, Bengaluru. 100% renewable energy operations via solar power purchase agreement. Snap buttons sourced separately from brass (nickel-free), tested for infant skin safety. Each unit bar-coded and linked to this blockchain record at exit QC.</div>
+        </div>
+      </div>
+
+      <!-- STEP 4: PACKAGING -->
+      <div class="tl-item">
+        <div class="tl-dot-col">
+          <div class="tl-dot" style="background:var(--sage);box-shadow:0 0 0 2px var(--sage)"></div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-card-top">
+            <div class="tl-card-left">
+              <div class="tl-step-num">Step 04 — Packaging & Logistics</div>
+              <div class="tl-card-title">Plastic-Free Dispatch</div>
+              <div class="tl-card-partner">Partner: <span>Bharat Compostables</span></div>
+            </div>
+            <div class="tl-card-right">
+              <span class="tl-date">Nov 14, 2023</span>
+              <div class="tl-loc">📍 Bengaluru → Chennai</div>
+            </div>
+          </div>
+          <div class="tl-details">
+            <div class="tl-detail"><div class="td-label">Mailer Type</div><div class="td-value">Cornstarch biodegradable</div></div>
+            <div class="tl-detail"><div class="td-label">Inner Wrap</div><div class="td-value">Tissue (FSC Recycled)</div></div>
+            <div class="tl-detail"><div class="td-label">Certifications</div><div class="td-value">FSC · IS 17088 compostable</div></div>
+            <div class="tl-detail"><div class="td-label">Compost Time</div><div class="td-value">90–120 days in home compost</div></div>
+            <div class="tl-detail"><div class="td-label">Carbon Offset</div><div class="td-value">0.12 kg CO₂e (last mile)</div></div>
+            <div class="tl-detail"><div class="td-label">Delivery Partner</div><div class="td-value">Delhivery (EV fleet, Chennai)</div></div>
+          </div>
+          <div class="tl-certs">
+            <div class="cert-badge green">IS 17088 Compostable</div>
+            <div class="cert-badge blue">FSC Certified Paper</div>
+            <div class="cert-badge amber">Zero Plastic</div>
+          </div>
+          <div class="tl-divider"></div>
+          <div class="tl-desc">All GrowLoop packaging is 100% plastic-free. Bharat Compostables' mailers disintegrate in standard home compost within 90–120 days, leaving zero microplastic residue. The GrowLoop hang tag is printed on seed paper — customers can plant it and grow basil.</div>
+        </div>
+      </div>
+
+      <!-- STEP 5: RENTAL (CURRENT) -->
+      <div class="tl-item">
+        <div class="tl-dot-col">
+          <div class="tl-dot ink-dot" style="background:var(--sage-dark);box-shadow:0 0 0 2px var(--sage-dark);width:20px;height:20px;border:4px solid var(--warm-1)"></div>
+        </div>
+        <div class="tl-card" style="border-color:var(--sage);background:linear-gradient(135deg, #F4FAF5 0%, var(--cream-card) 100%);">
+          <div class="tl-card-top">
+            <div class="tl-card-left">
+              <div class="tl-step-num" style="color:var(--sage-dark)">Step 05 — Currently Active 🟢</div>
+              <div class="tl-card-title">GrowPass Rental — Cycle 3</div>
+              <div class="tl-card-partner">Current family: <span>Priya & Arjun M., Chennai</span></div>
+            </div>
+            <div class="tl-card-right">
+              <span class="tl-date">Mar 02, 2025 →</span>
+              <div class="tl-loc">📍 Velachery, Chennai</div>
+            </div>
+          </div>
+          <div class="tl-details">
+            <div class="tl-detail"><div class="td-label">Baby Age</div><div class="td-value">7 months (Idhant)</div></div>
+            <div class="tl-detail"><div class="td-label">Rental Plan</div><div class="td-value">GrowPass Monthly ₹199/mo</div></div>
+            <div class="tl-detail"><div class="td-label">Days Active</div><div class="td-value">74 days this cycle</div></div>
+            <div class="tl-detail"><div class="td-label">Expected Return</div><div class="td-value">Jun 01, 2025</div></div>
+            <div class="tl-detail"><div class="td-label">Condition Check</div><div class="td-value">Excellent (Apr 12 inspection)</div></div>
+            <div class="tl-detail"><div class="td-label">Next lifecycle</div><div class="td-value">Resale (est. ₹420) or Recycle</div></div>
+          </div>
+          <div class="tl-certs">
+            <div class="cert-badge green">Sanitized ✓</div>
+            <div class="cert-badge green">QR Tracked</div>
+            <div class="cert-badge amber">Cycle 3 of 5</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Rental history -->
+    <div class="sidebar-card">
+      <div class="sc-header">
+        <div class="sc-icon sage">🔄</div>
+        <div class="sc-title">Rental History</div>
+      </div>
+      <div class="sc-body">
+        <div class="rental-log">
+          <div class="rental-row">
+            <div class="rr-left">
+              <div class="rr-name">Kavitha R.</div>
+              <div class="rr-dates">Nov 20, 2023 → Jan 10, 2024</div>
+            </div>
+            <div class="rr-right">
+              <div class="rr-days">51 days</div>
+              <div class="rr-status returned">Returned</div>
+            </div>
+          </div>
+          <div class="rental-row">
+            <div class="rr-left">
+              <div class="rr-name">Swetha & Naren K.</div>
+              <div class="rr-dates">Feb 05, 2024 → Apr 28, 2024</div>
+            </div>
+            <div class="rr-right">
+              <div class="rr-days">83 days</div>
+              <div class="rr-status returned">Returned</div>
+            </div>
+          </div>
+          <div class="rental-row active-row">
+            <div class="rr-left">
+              <div class="rr-name">Priya & Arjun M. <span style="font-size:0.65rem;color:var(--sage-dark)">← Idhant 🍼</span></div>
+              <div class="rr-dates">Mar 02, 2025 → Present</div>
+            </div>
+            <div class="rr-right">
+              <div class="rr-days">74 days</div>
+              <div class="rr-status active">Active</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:0.72rem;color:var(--stone)">Total lifetime: <strong style="color:var(--ink)">214 days</strong> across <strong style="color:var(--ink)">3 families</strong></div>
+      </div>
+    </div>
+
+    <!-- Sanitization -->
+    <div class="sidebar-card">
+      <div class="sc-header">
+        <div class="sc-icon taupe">🛡️</div>
+        <div class="sc-title">Sanitization Logs</div>
+      </div>
+      <div class="sc-body">
+        <div class="wash-log">
+          <div class="wash-entry">
+            <div class="we-left">Jan 11, 2024 — Pre Cycle 2</div>
+            <div class="we-right"><span class="we-method">Steam Wash 85°C</span><span class="we-check">✓</span></div>
+          </div>
+          <div class="wash-entry">
+            <div class="we-left">Apr 30, 2024 — Pre Cycle 3</div>
+            <div class="we-right"><span class="we-method">Steam Wash 85°C</span><span class="we-check">✓</span></div>
+          </div>
+          <div class="wash-entry">
+            <div class="we-left">Apr 12, 2025 — Mid Cycle 3</div>
+            <div class="we-right"><span class="we-method">UV + Steam</span><span class="we-check">✓</span></div>
+          </div>
+        </div>
+        <div style="margin-top:10px;display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--stone)">
+          <span style="color:var(--sage-dark);font-size:1rem">🧼</span>
+          18 home wash cycles logged via parent app
+        </div>
+      </div>
+    </div>
+
+    <!-- Resale Value -->
+    <div class="sidebar-card">
+      <div class="sc-header">
+        <div class="sc-icon ink">🏷️</div>
+        <div class="sc-title">Dynamic Resale Value</div>
+      </div>
+      <div class="sc-body">
+        <div class="resale-price">₹480</div>
+        <div class="resale-orig">Original MRP ₹890</div>
+        <div class="resale-bar-wrap">
+          <div class="resale-bar-label">
+            <span>Resale Retention</span>
+            <span>54%</span>
+          </div>
+          <div class="resale-bar">
+            <div class="resale-fill" style="width:54%"></div>
+          </div>
+        </div>
+        <div style="margin-top:0.5rem;margin-bottom:0.75rem;">
+          <div class="resale-bar-wrap">
+            <div class="resale-bar-label">
+              <span>Condition Score</span>
+              <span>8.2 / 10</span>
+            </div>
+            <div class="resale-bar">
+              <div class="resale-fill" style="width:82%;background:linear-gradient(90deg, #C4762A, #E9A84A);animation-delay:0.7s;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="resale-note">Estimated using wear count, wash cycles, fabric condition scan, and current demand on GrowMarket. Price adjusts after each rental cycle. Listing this item = 3 GrowBack credits.</div>
+      </div>
+    </div>
+
+    <!-- Environmental Impact -->
+    <div class="sidebar-card">
+      <div class="sc-header">
+        <div class="sc-icon sage">🌍</div>
+        <div class="sc-title">Environmental Impact</div>
+      </div>
+      <div class="sc-body">
+        <div class="impact-grid">
+          <div class="impact-cell">
+            <div class="impact-num">2,700L</div>
+            <div class="impact-label">Water Saved</div>
+            <div class="impact-vs">vs 3 new onesies</div>
+          </div>
+          <div class="impact-cell">
+            <div class="impact-num">4.1kg</div>
+            <div class="impact-label">CO₂ Avoided</div>
+            <div class="impact-vs">vs fast fashion equiv.</div>
+          </div>
+          <div class="impact-cell">
+            <div class="impact-num">₹1,480</div>
+            <div class="impact-label">Family Savings</div>
+            <div class="impact-vs">3 families combined</div>
+          </div>
+          <div class="impact-cell">
+            <div class="impact-num">0g</div>
+            <div class="impact-label">Landfill So Far</div>
+            <div class="impact-vs">still in circulation</div>
+          </div>
+        </div>
+        <div style="margin-top:10px;font-size:0.72rem;color:var(--stone);text-align:center;line-height:1.5">
+          This one onesie has served <strong style="color:var(--sage-dark)">3 babies</strong>. If it completes 5 rental cycles, it'll save an estimated <strong style="color:var(--sage-dark)">4,500L water</strong> total.
+        </div>
+      </div>
+    </div>
+
+    <!-- QR Section -->
+    <div class="qr-section">
+      <div class="qr-title">Verify This Product</div>
+      <div class="qr-sub">Scan to view live blockchain record or share this product's story</div>
+      <div class="qr-box">
+        <!-- Simple SVG QR placeholder -->
+        <svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <!-- QR border markers -->
+          <rect x="5" y="5" width="28" height="28" rx="3" fill="none" stroke="#2A2018" stroke-width="3"/>
+          <rect x="9" y="9" width="20" height="20" rx="1" fill="#2A2018"/>
+          <rect x="13" y="13" width="12" height="12" rx="0" fill="white"/>
+          <rect x="67" y="5" width="28" height="28" rx="3" fill="none" stroke="#2A2018" stroke-width="3"/>
+          <rect x="71" y="9" width="20" height="20" rx="1" fill="#2A2018"/>
+          <rect x="75" y="13" width="12" height="12" rx="0" fill="white"/>
+          <rect x="5" y="67" width="28" height="28" rx="3" fill="none" stroke="#2A2018" stroke-width="3"/>
+          <rect x="9" y="71" width="20" height="20" rx="1" fill="#2A2018"/>
+          <rect x="13" y="75" width="12" height="12" rx="0" fill="white"/>
+          <!-- Data modules -->
+          <rect x="38" y="5" width="5" height="5" fill="#2A2018"/>
+          <rect x="48" y="5" width="5" height="5" fill="#2A2018"/>
+          <rect x="43" y="12" width="5" height="5" fill="#2A2018"/>
+          <rect x="38" y="19" width="5" height="5" fill="#2A2018"/>
+          <rect x="53" y="19" width="5" height="5" fill="#2A2018"/>
+          <rect x="38" y="38" width="5" height="5" fill="#2A2018"/>
+          <rect x="48" y="38" width="5" height="5" fill="#2A2018"/>
+          <rect x="55" y="38" width="5" height="5" fill="#2A2018"/>
+          <rect x="38" y="45" width="5" height="5" fill="#2A2018"/>
+          <rect x="48" y="50" width="5" height="5" fill="#2A2018"/>
+          <rect x="38" y="55" width="5" height="5" fill="#2A2018"/>
+          <rect x="55" y="55" width="5" height="5" fill="#2A2018"/>
+          <rect x="38" y="65" width="5" height="5" fill="#2A2018"/>
+          <rect x="48" y="65" width="5" height="5" fill="#2A2018"/>
+          <rect x="55" y="70" width="5" height="5" fill="#2A2018"/>
+          <rect x="38" y="78" width="5" height="5" fill="#2A2018"/>
+          <rect x="48" y="83" width="5" height="5" fill="#2A2018"/>
+          <rect x="55" y="88" width="5" height="5" fill="#2A2018"/>
+          <rect x="65" y="38" width="5" height="5" fill="#2A2018"/>
+          <rect x="75" y="40" width="5" height="5" fill="#2A2018"/>
+          <rect x="83" y="38" width="5" height="5" fill="#2A2018"/>
+          <rect x="68" y="50" width="5" height="5" fill="#2A2018"/>
+          <rect x="78" y="55" width="5" height="5" fill="#2A2018"/>
+          <rect x="65" y="62" width="5" height="5" fill="#2A2018"/>
+          <rect x="83" y="68" width="5" height="5" fill="#2A2018"/>
+          <rect x="70" y="75" width="5" height="5" fill="#2A2018"/>
+          <rect x="80" y="80" width="5" height="5" fill="#2A2018"/>
+          <rect x="65" y="88" width="5" height="5" fill="#2A2018"/>
+          <!-- GL logo center -->
+          <rect x="44" y="44" width="12" height="12" rx="2" fill="#6B8F71" opacity="0.8"/>
+          <text x="50" y="53" font-family="monospace" font-size="7" fill="white" text-anchor="middle">GL</text>
+        </svg>
+      </div>
+      <div class="qr-actions">
+        <button class="qr-btn primary" onclick="alert('Opening full blockchain record...')">📋 Full Record</button>
+        <button class="qr-btn secondary" onclick="navigator.share ? navigator.share({title:'GrowLoop Product Story',url:window.location.href}) : alert('Link copied!')">🔗 Share Story</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p><span>GrowLoop</span> Product Traceability Portal · Powered by Polygon blockchain · All data cryptographically verified</p>
+  <p style="margin-top:6px;opacity:0.5">When Kids Grow, Clothes Can Too. · © 2025 GrowLoop Circular Pvt. Ltd.</p>
+</footer>
+
+</body>
+</html>
